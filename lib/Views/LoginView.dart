@@ -36,7 +36,7 @@ class _LoginViewState extends State<LoginView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:AppBar(title: const Text("Register"),
+        appBar:AppBar(title: const Text("Login"),
         backgroundColor: Color.fromARGB(255, 0, 100, 255),
       ),
 
@@ -52,7 +52,7 @@ class _LoginViewState extends State<LoginView> {
               children: [
                 TextField(
                   controller: _email,
-                  decoration: InputDecoration(hintText: "Email eg: JonhDoe@mail.com"),
+                  decoration: InputDecoration(hintText: "Email ex: JonhDoe@mail.com"),
                   autocorrect: false,
                   keyboardType: TextInputType.emailAddress,
                 ),
@@ -71,14 +71,15 @@ class _LoginViewState extends State<LoginView> {
                   final password = _password.text;
                   UserCredential? userCredential;
                   try {
-                    userCredential = await FirebaseAuth.instance.createUserWithEmailAndPassword(email: email, password: password);
+                    userCredential = await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
                   } on FirebaseAuthException catch (e) {
-                    print(e);
+                    print(e.code);
+                    print(e.runtimeType);
                   }
                 
                   print(userCredential);
                 }, 
-                child: const Text("Register")),
+                child: const Text("Login")),
               ],
             );
             default:
@@ -88,4 +89,5 @@ class _LoginViewState extends State<LoginView> {
       ),
 
     );
-  
+  }
+}
