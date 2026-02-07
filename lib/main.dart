@@ -3,6 +3,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_1/Views/LoginView.dart';
 import 'package:flutter_application_1/Views/RegisterView.dart';
+import 'package:flutter_application_1/Views/VerifyEmailView.dart';
 import 'firebase_options.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -14,7 +15,7 @@ void main() {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const LoginView(),
+      home: const HomePage(),
       routes: {
         "/login/": (context) => const LoginView(),
         "/register/": (context) => const RegisterView(),
@@ -41,39 +42,22 @@ class HomePage extends StatelessWidget {
           switch(asyncSnapshot.connectionState){
             case ConnectionState.done:
               print(FirebaseAuth.instance.currentUser);
-              return const Text("Done");      
+              final user = FirebaseAuth.instance.currentUser;
+              //final verified = user?.emailVerified ?? false;
+              if(user != null){
+                if(user.emailVerified)
+                  return const Text("Loged In");
+                else
+                  return VerifyEmailView();
+                  }
+              else
+                return LoginView();
                 default:
               return const Text("Loading...");
           }
         }
       ),
 
-    );
-  }
-}
-
-
-class VerifyEmailView extends StatefulWidget {
-  const VerifyEmailView({super.key});
-
-  @override
-  State<VerifyEmailView> createState() => _VerifyEmailViewState();
-}
-
-class _VerifyEmailViewState extends State<VerifyEmailView> {
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text("Verify"),),
-      body: Column(
-        children: [
-          const Text("Verify your email adress"),
-          TextButton(onPressed: () async {
-            final user = FirebaseAuth.instance.currentUser;
-            await user?.sendEmailVerification();
-          }, child: const Text("Send email verification"))
-        ],
-      ),
     );
   }
 }
