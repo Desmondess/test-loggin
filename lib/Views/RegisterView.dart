@@ -79,6 +79,10 @@ class _RegisterViewState extends State<RegisterView> {
                   print(userCredential);
                 }, 
                 child: const Text("Register")),
+                TextButton(onPressed: () {
+                  Navigator.of(context).pushNamedAndRemoveUntil('/login/', (route) => (false));
+                }
+                , child: Text("Já registrado?"))
               ],
             );
             default:

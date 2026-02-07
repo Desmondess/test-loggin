@@ -80,6 +80,10 @@ class _LoginViewState extends State<LoginView> {
                   print(userCredential);
                 }, 
                 child: const Text("Login")),
+                TextButton(onPressed: () {
+                  Navigator.of(context).pushNamedAndRemoveUntil('/register/', (route) => (false));
+                }
+                , child: Text("Não registrado?"))
               ],
             );
             default:
